@@ -14,7 +14,7 @@
 <input id="name" placeholder="Apna Naam"><input id="phone" placeholder="Phone / WhatsApp">
 <button onclick="order()">Order Now - Cash on Delivery</button><p id="omsg"></p></div>
 <script>
-const SUPABASE_URL = "https://dblsjtuopqhf gwbtgizq.supabase.co";
+const SUPABASE_URL = "https://dblsjtuopqhfgwbtgizq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_IbDOErZiTRA_vN15ZzMgMA_nu7iGsXd";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 async function signup(){let e=email.value,p=pass.value;let {error}=await sb.auth.signUp({email:e,password:p});msg.innerText=error?error.message:"Signup ho gaya! Email check karo";}
