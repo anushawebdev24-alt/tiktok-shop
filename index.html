@@ -1,26 +1,23 @@
 <!DOCTYPE html>
-<html>
-<head>
-<title>TikTok Shop</title>
-<style>
-body{font-family:Arial;text-align:center;background:#f8f8f8}
-h1{color:#fe2c55}
-.card{background:white;padding:20px;margin:20px;border-radius:15px}
-button{background:#fe2c55;color:white;border:none;padding:10px 20px;border-radius:10px}
-</style>
-</head>
-<body>
-<h1>TikTok Shop</h1>
-<p>Welcome to My Shop!</p>
-<div class="card">
-<h2>Trending Product - Rs 999</h2>
-<p>Best Quality - Cash on Delivery Available</p>
-<button>Order Now</button>
-</div>
-<div class="card">
-<h2>New Arrival - Rs 1499</h2>
-<p>Free Delivery All Pakistan</p>
-<button>Order Now</button>
-</div>
-</body>
-</html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok Shop - Live</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>body{font-family:sans-serif;margin:0;background:#fff0f5;text-align:center}header{background:#000;color:#fff;padding:15px;font-weight:bold} .card{background:#fff;margin:15px;padding:15px;border-radius:15px;box-shadow:0 2px 10px #ddd} button{background:#fe2c55;color:#fff;border:0;padding:12px 20px;border-radius:10px;width:100%;font-weight:bold} input{width:90%;padding:12px;margin:8px;border:1px solid #ddd;border-radius:10px}</style>
+</head><body>
+<header>🛍️ TikTok Shop - LIVE</header>
+<div class="card"><h3>Login / Signup</h3>
+<input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
+<button onclick="signup()">Signup</button><br><br>
+<button onclick="login()">Login</button>
+<p id="msg"></p></div>
+<div class="card"><h3>🔥 Trending Product</h3><p>Beauty Glow Kit - Rs. 1,499</p>
+<input id="name" placeholder="Apna Naam"><input id="phone" placeholder="Phone / WhatsApp">
+<button onclick="order()">Order Now - Cash on Delivery</button><p id="omsg"></p></div>
+<script>
+const SUPABASE_URL = "https://dblsjtuopqhf...supabase.co";
+const SUPABASE_KEY = "sb_publishable_IbDOErZiTRA_vN15ZzMgMA_nu7iGsXd";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+async function signup(){let e=email.value,p=pass.value;let {error}=await sb.auth.signUp({email:e,password:p});msg.innerText=error?error.message:"Signup ho gaya! Email check karo";}
+async function login(){let e=email.value,p=pass.value;let {error}=await sb.auth.signInWithPassword({email:e,password:p});msg.innerText=error?error.message:"Login ho gaya!";}
+async function order(){let {data:{user}}=await sb.auth.getUser();if(!user){omsg.innerText="Pehle Login karo!";return;}let {error}=await sb.from('orders').insert([{user_id:user.id,customer_name:name.value,phone:phone.value,product_name:'Beauty Glow Kit',total:1499,status:'pending'}]);omsg.innerText=error?"Error: "+error.message:"✅ Order LIVE Database me Save ho gaya!";}
+</script></body></html>
