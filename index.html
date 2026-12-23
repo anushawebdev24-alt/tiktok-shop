@@ -97,8 +97,11 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
   messagingSenderId: "509083978404",
   appId: "1:509083978404:web:1695b471e40e9320cc7431"
 };
-  firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth();
+    let auth = null;
+  try{
+    firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+  }catch(e){ console.log(e); }
 
   function showLogin(){
     document.getElementById('loginBox').style.display='block';
