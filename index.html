@@ -553,5 +553,39 @@
       }
       init();
     </script>
+    <!-- Firebase Connect -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyC5eCj-L4lRXGpcgtpL9IF_v8k66KANcxA",
+    authDomain: "tiktok-shop-81278.firebaseapp.com",
+    projectId: "tiktok-shop-81278",
+    storageBucket: "tiktok-shop-81278.firebasestorage.app",
+    messagingSenderId: "509083978404",
+    appId: "1:509083978404:web:1695b471e40e9320cc7431"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+
+  // Register + Login ko Firebase se connect karna
+  document.addEventListener('submit', async (e) => {
+    const form = e.target;
+    const email = form.querySelector('input[type="email"]')?.value;
+    const pass = form.querySelector('input[type="password"]')?.value;
+    if(!email || !pass) return;
+    e.preventDefault();
+    try {
+      const isRegister = form.textContent.toLowerCase().includes('register') || form.id.toLowerCase().includes('register');
+      if(isRegister){
+        await auth.createUserWithEmailAndPassword(email, pass);
+        alert('Register Ho Gaya! Ab Login Karo');
+      } else {
+        await auth.signInWithEmailAndPassword(email, pass);
+        alert('Login Ho Gaya! Welcome!');
+      }
+    } catch(err){ alert(err.message); }
+  });
+              </script>
   </body>
 </html>
