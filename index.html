@@ -1,144 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TikTok Shop - Earn Money</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TIKTOK SHOP</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f5f9}
-header{background:#0f172a;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
-header h1{font-size:22px}
-header h1 span{color:#38bdf8}
-header a{color:#fff;text-decoration:none;margin-left:15px;font-size:14px}
-.hero{background:#0f172a;color:#fff;text-align:center;padding:40px 20px}
-.hero h2{font-size:28px;margin-bottom:10px}
-.hero p{color:#cbd5e1}
-.box{background:#fff;max-width:450px;margin:-20px auto 30px;padding:25px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
-.tabs{display:flex;background:#e2e8f0;border-radius:10px;padding:4px;margin-bottom:20px}
-.tabs button{flex:1;padding:10px;border:0;border-radius:8px;cursor:pointer;font-weight:bold;background:transparent}
-.tabs button.active{background:#0f172a;color:#fff}
-input{width:100%;padding:12px;margin-bottom:12px;border:1px solid #cbd5e1;border-radius:8px}
-label{font-size:13px;font-weight:bold;display:block;margin-bottom:5px}
-.btn{width:100%;padding:13px;background:#0f172a;color:#fff;border:0;border-radius:10px;font-weight:bold;cursor:pointer;font-size:16px}
-.btn:hover{background:#1e293b}
-.note{text-align:center;font-size:13px;color:#64748b;margin-top:12px}
-.shop{text-align:center;padding:20px}
-.shop h3{margin-bottom:15px}
-.products{display:grid;grid-template-columns:1fr 1fr;gap:15px;max-width:600px;margin:auto}
-.card{background:#fff;padding:15px;border-radius:12px;box-shadow:0 5px 15px rgba(0,0,0,.08)}
-.card b{display:block;margin:8px 0}
-.card button{background:#0ea5e9;color:#fff;border:0;padding:8px 15px;border-radius:8px;cursor:pointer}
-footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
-</style>
-</head>
-<body>
-
-<header>
-<h1>TikTok <span>Shop</span></h1>
-<div><a href="#">Home</a><a href="#">Shop</a><a href="#">Login</a></div>
-</header>
-
-<div class="hero">
-<h2>Welcome to TikTok Shop</h2>
-<p>Earn Money by Completing Simple Tasks Daily</p>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#000;color:#fff}
+header{padding:14px;background:#111;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.logo{font-weight:900;font-size:22px}.logo span{color:#fe2c55}
+button{background:#fe2c55;color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;width:100%;margin-top:8px}
+button.sec{background:#222}input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;border:1px solid #333;background:#111;color:#fff}
+.card{background:#151515;border:1px solid #222;border-radius:14px;padding:14px;margin:12px}
+.tabs{display:flex;gap:8px;padding:10px;flex-wrap:wrap}.tab{flex:1;min-width:70px;text-align:center;padding:11px;background:#222;border-radius:10px;cursor:pointer}.tab.active{background:#fe2c55}
+.hidden{display:none}.flex{display:flex;gap:10px}.box{flex:1;background:#1c1c1c;padding:12px;border-radius:12px;text-align:center}
+small{color:#aaa}.price{color:#25F4EE;font-weight:800}img{width:100%;border-radius:10px}
+</style></head><body>
+<header><div class="logo">TIKTOK <span>SHOP</span></div><div id="userTop">Guest</div></header>
+<div id="authBox" class="card">
+<h2>Register - TIKTOK SHOP</h2>
+<div class="flex"><button class="sec" onclick="showAuth('reg')">Register</button><button class="sec" onclick="showAuth('login')">Login</button></div>
+<div id="regForm">
+<input id="rUser" placeholder="Username - jaise anusha123"><input id="rPhone" placeholder="Phone Number"><input id="rPass" type="password" placeholder="Password"><input id="rPass2" type="password" placeholder="Confirm Password">
+<select id="rCountry"><option>Pakistan</option><option>India</option><option>USA</option><option>UK</option><option>UAE</option><option>Saudi Arabia</option><option>Canada</option><option>Other</option></select>
+<label>ID Front</label><input type="file" id="rFront" accept="image/*"><label>ID Back</label><input type="file" id="rBack" accept="image/*">
+<button onclick="doRegister()">Register - Wait For Approval</button>
 </div>
-
-<div class="box">
-<div class="tabs">
-<button id="loginTab" class="active" onclick="showLogin()">Login</button>
-<button id="regTab" onclick="showRegister()">Register</button>
+<div id="logForm" class="hidden">
+<input id="lEmail" placeholder="Login Email - anusha123@gmail.com"><input id="lPass" type="password" placeholder="Password">
+<button onclick="doLogin()">Login</button>
+</div><p id="authMsg"></p>
 </div>
-
-<!-- LOGIN -->
-<div id="loginBox">
-<input type="email" id="loginEmail" placeholder="Email Address">
-<input type="password" id="loginPass" placeholder="Password">
-<button class="btn" onclick="doLogin()">Login</button>
-<p class="note">New User? Click Register Tab</p>
-</div>
-
-<!-- REGISTER -->
-<div id="regBox" style="display:none">
-<input type="text" id="regName" placeholder="Full Name">
-<input type="email" id="regEmail" placeholder="Email Address">
-<input type="password" id="regPass" placeholder="Password (Min 6 Characters)">
-<label>ID Card Front</label>
-<input type="file" id="regFront">
-<label>ID Card Back</label>
-<input type="file" id="regBack">
-<button class="btn" onclick="doRegister()">Register</button>
-<p class="note">By Registering, You Agree To Our Terms</p>
-</div>
-</div>
-
-<div class="shop">
-<h3>Popular Products</h3>
-<div class="products">
-<div class="card">📱<b>Wireless Earbuds</b><p>Rs. 1,499</p><button>Buy Now</button></div>
-<div class="card">⌚<b>Smart Watch</b><p>Rs. 2,999</p><button>Buy Now</button></div>
-<div class="card">🎧<b>Headphones</b><p>Rs. 1,999</p><button>Buy Now</button></div>
-<div class="card">👟<b>Running Shoes</b><p>Rs. 3,499</p><button>Buy Now</button></div>
-</div>
-</div>
-
-<footer>© 2026 TikTok Shop - All Rights Reserved</footer>
-
-<!-- Firebase Connect -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script>
-  const firebaseConfig = {
-  const firebaseConfig = {
-  apiKey: "AIzaSyCsEcJ-l4iRXGpcgtpl9IF_v8k66KANcxA",
-  authDomain: "tiktok-shop-81278.firebaseapp.com",
-  projectId: "tiktok-shop-81278",
-  storageBucket: "tiktok-shop-81278.firebasestorage.app",
-  messagingSenderId: "509083978404",
-  appId: "1:509083978404:web:1695b471e40e9320cc7431"
+<div id="app" class="hidden">
+<div class="tabs"><div class="tab active" onclick="showPage('shop',this)">Shop</div><div class="tab" onclick="showPage('products',this)">Products</div><div class="tab" onclick="showPage('orders',this)">Orders</div><div class="tab" onclick="showPage('wallet',this)">Wallet</div><div class="tab" onclick="showPage('profile',this)">Profile</div><div class="tab" onclick="showPage('admin',this)">Admin</div></div>
+<div id="page-shop" class="card"><h3>Shop</h3><input id="search" placeholder="Search product..." oninput="loadShop()"><div id="notif"></div><div id="shopList"></div></div>
+<div id="page-products" class="card hidden"><h3>My Products</h3><div id="myProducts"></div></div>
+<div id="page-orders" class="card hidden"><h3>My Orders</h3><div id="myOrders"></div></div>
+<div id="page-wallet" class="card hidden"><h3>Wallet - USD $</h3>
+<div class="flex"><div class="box">Total<br><b id="wTotal">$0</b></div><div class="box">Sales<br><b id="wSales">$0</b></div></div><br>
+<div class="flex"><div class="box">Profit<br><b id="wProfit">$0</b></div><div class="box">Investment<br><b id="wInvest">$0</b></div></div>
+<h4>Transactions</h4><div class="flex"><button class="sec" onclick="loadTx('All')">All</button><button class="sec" onclick="loadTx('Deposit')">Deposits</button><button class="sec" onclick="loadTx('Withdrawal')">Withdrawals</button></div><div id="txList"></div>
+<h4>Withdrawal</h4><select id="wdMethod" onchange="wdChange()"><option>Bank</option><option>Blockchain</option></select>
+<div id="wdBank"><input id="wdIban" placeholder="IBAN"><input id="wdBankName" placeholder="Bank Name"><input id="wdAcc" placeholder="Account Number"></div>
+<div id="wdChain" class="hidden"><input id="wdAddr" placeholder="Wallet Address"><select id="wdCoin"><option>USDT</option><option>BTC</option><option>ETH</option></select></div>
+<input id="wdAmt" type="number" placeholder="Amount $"><button onclick="doWithdraw()">Submit Withdrawal</button>
+<h4>Fixed Savings - Only From Profit</h4><select id="svPlan"><option value="1|5">1 Month - 5%</option><option value="6|10">6 Months - 10%</option><option value="9|30">9 Months - 30%</option></select>
+<input id="svAmt" type="number" placeholder="Amount from Profit"><button onclick="doSavings()">Start Savings</button></div>
+<div id="page-profile" class="card hidden"><h3>Profile</h3><p>Username: <b id="pUser"></b></p><p>Level: <b id="pLevel"></b></p>
+<input id="pNewUser" placeholder="New Username"><button onclick="updateUsername()">Change Username</button>
+<input id="pNewPhone" placeholder="New Phone"><button onclick="updatePhone()">Change Phone</button>
+<button class="sec" onclick="doLogout()">Logout</button></div>
+<div id="page-admin" class="card hidden"><h3>Admin Panel - ROCKYBHAI</h3><p id="adminMsg"></p>
+<h4>Add Product</h4><input id="aTitle" placeholder="Product Title"><input id="aPrice" type="number" placeholder="Price $"><input id="aProfit" type="number" placeholder="Profit $"><input id="aImg" placeholder="Image URL"><button onclick="addProduct()">Publish Product</button>
+<h4>Notification</h4><input id="nText" placeholder="Notification text"><button onclick="sendNotif()">Send</button>
+<h4>Pending Users</h4><div id="adminUsers"></div>
+<h4>Withdrawals</h4><div id="adminWd"></div>
+<h4>Place Order</h4><input id="oUserId" placeholder="User UID"><input id="oProdId" placeholder="Product ID"><button onclick="adminPlaceOrder()">Place Order</button><div id="adminOrders"></div>
+</div></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,addDoc,collection,getDocs,updateDoc,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyAk0wjzZS5vgHKoBvXgQY652w6ssEUr-RM",
+  authDomain: "tiktok-shop-85c4a.firebaseapp.com",
+  projectId: "tiktok-shop-85c4a",
+  storageBucket: "tiktok-shop-85c4a.firebasestorage.app",
+  messagingSenderId: "709779790927",
+  appId: "1:709779790927:web:686f051642a2739525de3a"
 };
-    let auth = null;
-  try{
-    firebase.initializeApp(firebaseConfig);
-    auth = firebase.auth();
-  }catch(e){ console.log(e); }
-
-  function showLogin(){
-    document.getElementById('loginBox').style.display='block';
-    document.getElementById('regBox').style.display='none';
-    document.getElementById('loginTab').classList.add('active');
-    document.getElementById('regTab').classList.remove('active');
-  }
-  function showRegister(){
-    alert('Register Form Open Ho Gaya!');
-    document.getElementById('loginBox').style.display='none';
-    document.getElementById('regBox').style.display='block';
-    document.getElementById('regTab').classList.add('active');
-    document.getElementById('loginTab').classList.remove('active');
-  }
-
-  async function doRegister(){
-    const email = document.getElementById('regEmail').value.trim();
-    const pass = document.getElementById('regPass').value.trim();
-    const name = document.getElementById('regName').value.trim();
-    if(!name || !email || !pass){ alert('Please Fill All Fields'); return; }
-    if(pass.length < 6){ alert('Password Must Be At Least 6 Characters'); return; }
-    try{
-      await auth.createUserWithEmailAndPassword(email, pass);
-      alert('Registration Successful! Now Please Login.');
-      showLogin();
-    }catch(e){ alert(e.message); }
-  }
-
-  async function doLogin(){
-    const email = document.getElementById('loginEmail').value.trim();
-    const pass = document.getElementById('loginPass').value.trim();
-    if(!email || !pass){ alert('Please Enter Email and Password'); return; }
-    try{
-      await auth.signInWithEmailAndPassword(email, pass);
-      alert('Login Successful! Welcome!');
-    }catch(e){ alert(e.message); }
-  }
-</script>
-</body>
-</html>
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let curUser=null, curData=null;
+window.showAuth=(t)=>{document.getElementById('regForm').classList.toggle('hidden',t!=='reg');document.getElementById('logForm').classList.toggle('hidden',t!=='login');}
+window.showPage=(p,el)=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');['shop','products','orders','wallet','profile','admin'].forEach(id=>document.getElementById('page-'+id).classList.toggle('hidden',id!==p)); if(p==='shop')loadShop(); if(p==='products')loadMyProducts(); if(p==='orders')loadOrders(); if(p==='wallet')loadWallet(); if(p==='admin')loadAdmin();}
+window.wdChange=()=>{let m=document.getElementById('wdMethod').value;document.getElementById('wdBank').classList.toggle('hidden',m!=='Bank');document.getElementById('wdChain').classList.toggle('hidden',m!=='Blockchain');}
+window.doRegister=async()=>{
+let u=document.getElementById('rUser').value.trim(), ph=document.getElementById('rPhone').value.trim(), p=document.getElementById('rPass').value, p2=document.getElementById('rPass2').value, c=document.getElementById('rCountry').value;
+if(!u||!ph||!p) return alert("Sab fields bharo"); if(p!==p2) return alert("Password match nahi");
+let email=u.toLowerCase().replace(/[^a-z0-9]/g,'')+"@gmail.com";
+try{let cred=await createUserWithEmailAndPassword(auth,email,p);
+await setDoc(doc(db,"users",cred.user.uid),{username:u,phone:ph,country:c,email:email,approval:"pending",level:"Level 1",role:"user",createdAt:new Date()});
+await setDoc(doc(db,"wallets",cred.user.uid),{total:0,sales:0,profit:0,investment:0});
+document.getElementById('authMsg').innerText="Registered! Wait For Approval. Tumhara login email: "+email; alert("Wait For Approval - Admin approve karega");}
+catch(e){alert(e.message)}};
+window.doLogin=async()=>{let e=document.getElementById('lEmail').value.trim(), p=document.getElementById('lPass').value;
+try{let cred=await signInWithEmailAndPassword(auth,e,p); let snap=await getDoc(doc(db,"users",cred.user.uid)); let d=snap.data();
+if(d.approval==="pending"){await signOut(auth); return alert("Wait For Approval - Admin ne approve nahi kiya");}
+if(d.approval==="rejected"){await signOut(auth); return alert("Rejected - contact support team");}}
+catch(e){alert(e.message)}};
+window.doLogout=async()=>{await signOut(auth); location.reload();};
+onAuthStateChanged(auth, async(user)=>{if(user){let snap=await getDoc(doc(db,"users",user.uid)); if(snap.exists()){curUser=user; curData=snap.data(); document.getElementById('authBox').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); document.getElementById('userTop').innerText=curData.username+" - "+curData.approval; document.getElementById('pUser').innerText=curData.username; document.getElementById('pLevel').innerText=curData.level; loadShop(); loadWallet();}}});
+async function loadShop(){let s=document.getElementById('search').value.toLowerCase()||""; let q=await getDocs(collection(db,"products")); let h=""; let n=await getDocs(collection(db,"notifications")); let nh=""; n.forEach(d=>{nh+=`<p>📢 ${d.data().text}</p>`}); document.getElementById('notif').innerHTML=nh; q.forEach(d=>{let p=d.data(); if(p.title.toLowerCase().includes(s)){h+=`<div class="card"><img src="${p.image||'https://via.placeholder.com/400'}"><h3>${p.title}</h3><p class="price">$${p.price} | Profit $${p.profit}</p><button onclick="distribute('${d.id}','${p.title}',${p.profit})">Distribute</button></div>`}}); document.getElementById('shopList').innerHTML=h||"Koi product nahi, Admin add karega";}
+window.loadShop=loadShop;
+window.distribute=async(id,title,profit)=>{await addDoc(collection(db,"distributions"),{userId:curUser.uid,productId:id,title:title,profit:profit,status:"active",createdAt:new Date()}); alert("Distributed! Products me aa gaya");}
+async function loadMyProducts(){let q=await getDocs(query(collection(db,"distributions"),where("userId","==",curUser.uid))); let h=""; q.forEach(d=>{let p=d.data(); h+=`<div class="card">${p.title} - Profit $${p.profit} - ${p.status}</div>`}); document.getElementById('myProducts').innerHTML=h||"Koi product nahi";}
+async function loadOrders(){let q=await getDocs(query(collection(db,"orders"),where("userId","==",curUser.uid))); let h=""; q.forEach(d=>{let o=d.data(); h+=`<div class="card">Order: ${o.productId} - Status: <b>${o.status}</b></div>`}); document.getElementById('myOrders').innerHTML=h||"Koi order nahi";}
+async function loadWallet(){let s=await getDoc(doc(db,"wallets",curUser.uid)); if(s.exists()){let w=s.data(); document.getElementById('wTotal').innerText="$"+w.total; document.getElementById('wSales').innerText="$"+w.sales; document.getElementById('wProfit').innerText="$"+w.profit; document.getElementById('wInvest').innerText="$"+w.investment;} loadTx('All');}
+window.loadWallet=loadWallet;
+window.loadTx=async(f)=>{let q=await getDocs(query(collection(db,"transactions"),where("userId","==",curUser.uid))); let h=""; q.forEach(d=>{let t=d.data(); if(f==='All'||t.type===f) h+=`<p>${t.type} - $${t.amount}</p>`}); document.getElementById('txList').innerHTML=h||"Koi transaction nahi";}
+window.doWithdraw=async()=>{let amt=Number(document.getElementById('wdAmt').value); let m=document.getElementById('wdMethod').value; let det=document.getElementById('wdIban').value+" "+document.getElementById('wdBankName').value+" "+document.getElementById('wdAcc').value+" "+document.getElementById('wdAddr').value; if(!amt) return alert("Amount likho"); await addDoc(collection(db,"withdrawals"),{userId:curUser.uid,amount:amt,method:m,details:det,status:"pending",createdAt:new Date()}); alert("Withdrawal bhej di");}
+window.doSavings=async()=>{let amt=Number(document.getElementById('svAmt').value); let [mon,rate]=document.getElementById('svPlan').value.split("|"); let snap=await getDoc(doc(db,"wallets",curUser.uid)); let w=snap.data(); if(w.profit<amt) return alert("Profit kam hai"); await updateDoc(doc(db,"wallets",curUser.uid),{profit:w.profit-amt}); await addDoc(collection(db,"savings"),{userId:curUser.uid,amount:amt,months:Number(mon),rate:Number(rate),status:"active",createdAt:new Date()}); alert("Savings start"); loadWallet();}
+window.updateUsername=async()=>{let n=document.getElementById('pNewUser').value; if(!n) return; await updateDoc(doc(db,"users",curUser.uid),{username:n}); alert("Username change"); location.reload();}
+window.updatePhone=async()=>{let n=document.getElementById('pNewPhone').value; if(!n) return; await updateDoc(doc(db,"users",curUser.uid),{phone:n}); alert("Phone change");}
+window.addProduct=async()=>{let t=document.getElementById('aTitle').value, pr=Number(document.getElementById('aPrice').value), pf=Number(document.getElementById('aProfit').value), im=document.getElementById('aImg').value; await addDoc(collection(db,"products"),{title:t,price:pr,profit:pf,image:im}); alert("Product publish"); loadShop();}
+window.sendNotif=async()=>{let t=document.getElementById('nText').value; await addDoc(collection(db,"notifications"),{text:t,createdAt:new Date()}); alert("Notification bhej di");}
+async function loadAdmin(){if(!curData || curData.role!=="admin" && curUser.email!=="rockybhai@gmail.com"){document.getElementById('adminMsg').innerText="Tum admin nahi ho. Admin ke liye rockybhai@gmail.com se login karo"; return;}
+let u=await getDocs(collection(db,"users")); let h=""; u.forEach(d=>{let x=d.data(); h+=`<div class="card">${x.username} - ${x.phone} - ${x.approval} <button onclick="approveUser('${d.id}','approved')">Approve</button><button class="sec" onclick="approveUser('${d.id}','rejected')">Reject</button></div>`}); document.getElementById('adminUsers').innerHTML=h;
+let w=await getDocs(collection(db,"withdrawals")); let wh=""; w.forEach(d=>{let x=d.data(); wh+=`<div class="card">$${x.amount} - ${x.method} - ${x.details} - ${x.status}</div>`}); document.getElementById('adminWd').innerHTML=wh||"Koi withdrawal nahi";
+let o=await getDocs(collection(db,"orders")); let oh=""; o.forEach(d=>{let x=d.data(); oh+=`<div class="card">User ${x.userId} - Product ${x.productId} - ${x.status} <button onclick="updateOrder('${d.id}')">Confirm</button></div>`}); document.getElementById('adminOrders').innerHTML=oh;}
+window.approveUser=async(id,s)=>{await updateDoc(doc(db,"users",id),{approval:s}); alert(s==="approved"?"Approved - Congratulations":"Rejected"); loadAdmin();}
+window.adminPlaceOrder=async()=>{let uid=document.getElementById('oUserId').value, pid=document.getElementById('oProdId').value; await addDoc(collection(db,"orders"),{userId:uid,productId:pid,status:"Pending",createdAt:new Date()}); alert("Order place ho gaya"); loadAdmin();}
+window.updateOrder=async(id)=>{await updateDoc(doc(db,"orders",id),{status:"Confirmed"}); alert("Order Confirmed"); loadAdmin();}
+</script></body></html>
